@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS の信頼できる ID 伝播（TIP）が簡素化され、分析・ストレージ各サービスで IAM フェデレーションにも対応</title>
+<meta name="description" content="SageMaker、Lake Formation、Glue、EMR、Redshift、MWAA Serverless、S3 Access Grants が、IAM Identity Center に加えて IAM フェデレーションの TIP に対応しました。Okta などの外部 IdP を使い、共有ロールでもユーザー単位の認可と監査ができます。">
+<meta property="og:title" content="AWS の信頼できる ID 伝播（TIP）が簡素化され、分析・ストレージ各サービスで IAM フェデレーションにも対応">
+<meta property="og:description" content="SageMaker、Lake Formation、Glue、EMR、Redshift、MWAA Serverless、S3 Access Grants が、IAM Identity Center に加えて IAM フェデレーションの TIP に対応しました。Okta などの外部 IdP を使い、共有ロールでもユーザー単位の認可と監査ができます。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://konokenj.github.io/updates/features/Yb40V9D01LC7/aws-trusted-identity-propagation-iam-federation/og.png">
+<meta property="og:url" content="https://konokenj.github.io/updates/features/Yb40V9D01LC7/aws-trusted-identity-propagation-iam-federation/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff;--fg:#24292e;--muted:#6a737d;--border:#e1e4e8;--link:#0366d6;--code-bg:#f6f8fa}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#c9d1d9;--muted:#8b949e;--border:#30363d;--link:#58a6ff;--code-bg:#161b22}}
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;color:var(--fg);background:var(--bg);max-width:800px;margin:0 auto;padding:2rem 1rem}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{border-bottom:1px solid var(--border);padding-bottom:.3em;margin-top:1.5em}
+pre{background:var(--code-bg);padding:1rem;border-radius:6px;overflow-x:auto}
+code{font-family:SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:.875em}
+:not(pre)>code{background:var(--code-bg);padding:.2em .4em;border-radius:3px}
+blockquote{border-left:4px solid var(--border);margin:0;padding-left:1rem;color:var(--muted)}
+img{max-width:100%}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--border);padding:.5rem}
+.meta{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem}
+.badge{display:inline-block;padding:.125rem .5rem;border-radius:1rem;font-size:.75rem;font-weight:500;margin-right:.5rem}
+.badge-feat{background:#ddf4ff;color:#0969da}.badge-fix{background:#fff8c5;color:#9a6700}
+.badge-docs{background:#f3e8ff;color:#8250df}.badge-perf{background:#dafbe1;color:#1a7f37}
+.badge-breaking{background:#ffebe9;color:#cf222e}.badge-alpha{background:#fff8c5;color:#9a6700}
+.summary{background:var(--code-bg);padding:1rem;border-radius:6px;margin-bottom:1.5rem;font-size:.95rem}
+.related{background:var(--code-bg);padding:1rem;border-radius:6px;margin-top:2rem}
+.related h3{border:none;margin-top:0;padding-bottom:0}
+.related ul{margin:0.5rem 0 0 0;padding-left:1.5rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.875rem}
+
+.hljs{color:#24292e;background:transparent}
+.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}
+.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}
+.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}
+.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}
+.hljs-built_in,.hljs-symbol{color:#e36209}
+.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}
+.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}
+.hljs-subst{color:#24292e}
+.hljs-section{color:#005cc5;font-weight:700}
+.hljs-bullet{color:#735c0f}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-addition{color:#22863a;background-color:#f0fff4}
+.hljs-deletion{color:#b31d28;background-color:#ffeef0}
+@media(prefers-color-scheme:dark){
+.hljs{color:#c9d1d9}
+.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}
+.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}
+.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}
+.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}
+.hljs-built_in,.hljs-symbol{color:#ffa657}
+.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}
+.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}
+.hljs-subst{color:#c9d1d9}
+.hljs-section{color:#79c0ff;font-weight:700}
+.hljs-bullet{color:#f2cc60}
+.hljs-addition{color:#aff5b4;background-color:#033a16}
+.hljs-deletion{color:#ffdcd7;background-color:#67060c}
+}
+</style>
+</head>
+<body>
+<article>
+<h1>AWS の信頼できる ID 伝播（TIP）が簡素化され、分析・ストレージ各サービスで IAM フェデレーションにも対応</h1>
+<div class="meta">
+
+
+<span class="badge badge-feat">FEAT</span>
+<span>AWS What&#039;s New</span>
+<span> · 2026/11/29</span>
+</div>
+<div class="summary"><strong>要約:</strong> SageMaker、Lake Formation、Glue、EMR、Redshift、MWAA Serverless、S3 Access Grants が、IAM Identity Center に加えて IAM フェデレーションの TIP に対応しました。Okta などの外部 IdP を使い、共有ロールでもユーザー単位の認可と監査ができます。</div>
+<h2>何が変わった？</h2>
+<p>次のサービスが、AWS IAM Identity Center に加えて <strong>IAM フェデレーション向けの信頼できる ID 伝播（TIP）</strong> に対応しました。</p>
+<ul>
+<li>Amazon SageMaker</li>
+<li>AWS Lake Formation</li>
+<li>AWS Glue</li>
+<li>Amazon EMR</li>
+<li>Amazon Redshift</li>
+<li>Amazon MWAA Serverless</li>
+<li>Amazon S3 Access Grants</li>
+</ul>
+<p>これまで、これらのサービスでユーザー単位のアクセス制御と監査をするには IAM Identity Center が必要でした。今回の変更で、Okta、Microsoft Entra ID、Ping Identity などの外部 IdP から IAM フェデレーションでサインインしている場合も、個々のユーザーにデータアクセスを許可できます。多数のユーザーが同じ IAM ロールを共有していても、リクエストを実際の本人に対して監査できます。</p>
+<p>あわせて、IAM Identity Center での TIP の設定も簡素化されました。</p>
+<h2>仕組み</h2>
+<ul>
+<li>ユーザーが IdP でサインインすると、AWS はそのユーザーの ID を IAM ロールセッションに付与します。付与する属性（例: 部署）は選べます。</li>
+<li>この ID はセッション中に変更できません。ロールやサービス間の移動をまたいで、分析ワークフロー内で引き継がれます。</li>
+<li>Lake Formation や Redshift などは、同じロールを共有していても、各リクエストを本人に対して認可します。範囲は同一 AWS アカウント内、または AWS Organization 内です。</li>
+</ul>
+<h2>サービス別の動き</h2>
+<ul>
+<li><strong>Amazon Redshift</strong>: アナリストは社内 ID でサインインします。管理者は個人またはチーム単位で、アクセス許可、マスキング、行フィルタリングを付与できます。権限は一度定義すれば、アカウント内のすべてのウェアハウスで適用されます。</li>
+<li><strong>AWS Glue / Amazon EMR / Amazon SageMaker / MWAA Serverless</strong>: ユーザーの ID を下流のデータ側へ渡します。Lake Formation と S3 Access Grants が、その個人の権限でリクエストを認可します。</li>
+<li><strong>権限の付与単位</strong>: ユーザー、グループ、属性のいずれかで付与できます。属性で付与すれば、新しいメンバーが増えても権限の変更は不要です。</li>
+<li><strong>監査</strong>: AWS CloudTrail には、引き受けたロールだけでなく、各リクエストを行った個々のユーザーが記録されます。</li>
+</ul>
+<h2>IAM Identity Center 側の簡素化</h2>
+<p>関連ドキュメントによると、2026 年 11 月 23 日から簡素化された設定を有効にできます。</p>
+<ul>
+<li>OAuth スコープの設定が不要になります。</li>
+<li>ロールの信頼ポリシーへの <code>sts:SetContext</code> 権限の追加が不要になります。</li>
+<li>IdP 由来のユーザー名を含む同じ ID コンテキストが、IAM Identity Center のフェデレーションの各アクセス経路で引き継がれます。</li>
+<li>このユーザー名は IAM ポリシーの条件と CloudTrail 検索で使えます。</li>
+<li>このコンテキストは 250 以上の AWS サービスで利用できます。</li>
+</ul>
+<h2>使う前に確認すること</h2>
+<ul>
+<li><strong>料金</strong>: TIP に追加料金はありません。</li>
+<li><strong>リージョン</strong>: 提供状況はサービスごとに異なります。サービス別の手順とリージョンはドキュメントで確認してください。</li>
+<li><strong>既存の権限</strong>: 既存の IAM と IAM Identity Center の権限は、そのまま動作します。</li>
+<li><strong>対象になる人</strong>: 外部 IdP と IAM フェデレーションで共有ロールを使い、ユーザー単位の認可や監査を求めている分析基盤の管理者です。IAM Identity Center を使っている人にとっては、設定手順の簡素化が主な変更です。</li>
+</ul>
+<p>発表文とドキュメントには、IAM フェデレーション側の具体的な設定手順や API の記載はありません。実際の有効化はサービス別のガイドで確認してください。</p>
+
+<div class="related"><h3>関連情報</h3><ul><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-for-analytics-and-storage" target="_blank" rel="noopener">元のページを開く</a></li><li>参照したコンテンツ: 1件</li></ul></div>
+</article>
+<footer>
+<p>Generated by Update Unpacker · 2026/11/29</p>
+<p>この解説はAIにより自動生成されています。内容の正確性は保証されません。重要な判断を行う際は、必ず一次情報をご確認ください。</p>
+</footer>
+</body>
+</html>

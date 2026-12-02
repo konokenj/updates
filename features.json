@@ -1,5 +1,13 @@
 [
   {
+    "id": "Yb40V9D01LC7",
+    "slug": "aws-trusted-identity-propagation-iam-federation",
+    "title": "AWS の信頼できる ID 伝播（TIP）が簡素化され、分析・ストレージ各サービスで IAM フェデレーションにも対応",
+    "date": "2026-11-29",
+    "type": "FEAT",
+    "sourceName": "AWS What's New"
+  },
+  {
     "id": "OSvOmcTx6qZJ",
     "slug": "security-hub-sbom-inventory",
     "title": "AWS Security Hub がSBOMインベントリを提供開始 — EC2・ECR・Lambdaのソフトウェア構成を組織全体で一元管理",
