@@ -8,19 +8,29 @@
 <style>
 :root{--bg:#fff;--fg:#24292e;--muted:#6a737d;--border:#e1e4e8;--link:#0366d6;--code-bg:#f6f8fa}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#c9d1d9;--muted:#8b949e;--border:#30363d;--link:#58a6ff;--code-bg:#161b22}}
-*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;color:var(--fg);background:var(--bg);max-width:800px;margin:0 auto;padding:2rem 1rem}
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;color:var(--fg);background:var(--bg);max-width:800px;margin:0 auto;padding:2rem 1rem;overflow-wrap:break-word}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2,h3{border-bottom:1px solid var(--border);padding-bottom:.3em;margin-top:1.5em}
 pre{background:var(--code-bg);padding:1rem;border-radius:6px;overflow-x:auto}
 code{font-family:SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:.875em}
 :not(pre)>code{background:var(--code-bg);padding:.2em .4em;border-radius:3px}
 blockquote{border-left:4px solid var(--border);margin:0;padding-left:1rem;color:var(--muted)}
-img{max-width:100%}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--border);padding:.5rem}
+img{max-width:100%;height:auto}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--border);padding:.5rem}
 .meta{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem}
 .badge{display:inline-block;padding:.125rem .5rem;border-radius:1rem;font-size:.75rem;font-weight:500;margin-right:.5rem}
-.badge-feat{background:#ddf4ff;color:#0969da}.badge-fix{background:#fff8c5;color:#9a6700}
-.badge-docs{background:#f3e8ff;color:#8250df}.badge-perf{background:#dafbe1;color:#1a7f37}
-.badge-breaking{background:#ffebe9;color:#cf222e}.badge-alpha{background:#fff8c5;color:#9a6700}
+.badge-feat{background:#ddf4ff;color:#0969da}
+.badge-fix{background:#fff8c5;color:#9a6700}
+.badge-docs{background:#f3e8ff;color:#8250df}
+.badge-style{background:#f3e8ff;color:#8250df}
+.badge-refactor{background:#f3e8ff;color:#8250df}
+.badge-perf{background:#dafbe1;color:#1a7f37}
+.badge-test{background:#f3e8ff;color:#8250df}
+.badge-build{background:#f3e8ff;color:#8250df}
+.badge-ci{background:#f3e8ff;color:#8250df}
+.badge-chore{background:#f3e8ff;color:#8250df}
+.badge-revert{background:#ffebe9;color:#cf222e}
+.badge-breaking{background:#ffebe9;color:#cf222e}
+.badge-alpha{background:#fff8c5;color:#9a6700}
 .summary{background:var(--code-bg);padding:1rem;border-radius:6px;margin-bottom:1.5rem;font-size:.95rem}
 .related{background:var(--code-bg);padding:1rem;border-radius:6px;margin-top:2rem}
 .related h3{border:none;margin-top:0;padding-bottom:0}
@@ -66,6 +76,13 @@ Amazon Aurora DSQLが外部キー制約をサポート、分散SQLで参照整�
 Amazon CloudWatch コーディングエージェントインサイトを発表、AIコーディングツールのROIを組織全体で可視化
 </a>
 <span class="meta">AWS What&#039;s New · 2026-07-20</span>
+</li>
+<li>
+<a href="./features/Nd55drjUIX6K/aws-artifact-assurance-assistant-compliance/">
+<span class="badge badge-feat">FEAT</span>
+AWS ArtifactにAI搭載「Assurance Assistant」追加 — コンプライアンス質問に引用付き回答を自動生成
+</a>
+<span class="meta">AWS What&#039;s New · 2026-07-01</span>
 </li>
 <li>
 <a href="./features/tc89saiOp5no/cloudformation-cdk-pre-deployment-validation-all-stack-ops/">

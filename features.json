@@ -40,6 +40,14 @@
     "sourceName": "AWS What's New"
   },
   {
+    "id": "Nd55drjUIX6K",
+    "slug": "aws-artifact-assurance-assistant-compliance",
+    "title": "AWS ArtifactにAI搭載「Assurance Assistant」追加 — コンプライアンス質問に引用付き回答を自動生成",
+    "date": "2026-07-01",
+    "type": "FEAT",
+    "sourceName": "AWS What's New"
+  },
+  {
     "id": "tc89saiOp5no",
     "slug": "cloudformation-cdk-pre-deployment-validation-all-stack-ops",
     "title": "AWS CloudFormation・CDK、CreateStack/UpdateStack操作にデプロイ前検証を追加——エラーを秒単位で検出",
